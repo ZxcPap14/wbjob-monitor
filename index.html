@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f14">
+<meta name="robots" content="noindex, nofollow">
+<title>WB Job · Тарифы</title>
+<style>
+  :root {
+    --bg: #0d0f14; --card: #14171d; --card2: #1a1e26; --input: #10131a;
+    --text: #e9ecf2; --muted: #8e96a8; --dim: #646c7e;
+    --border: #222732; --border2: #343b4a;
+    --accent: #6ea8fe; --up: #4cc38a; --up-bg: rgba(76, 195, 138, .12);
+    --down: #f07178; --down-bg: rgba(240, 113, 120, .12);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { color-scheme: dark; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--text); font: 15px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: linear-gradient(180deg, #11141c 0, var(--bg) 340px) no-repeat var(--bg);
+    min-height: 100vh; overflow-x: hidden;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 18px 48px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
+  .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+  .logo {
+    width: 42px; height: 42px; border-radius: 12px; flex: none; display: grid; place-items: center;
+    background: #e9ecf2; color: #0d0f14; font-weight: 800; font-size: 16px; letter-spacing: -.5px;
+  }
+  h1 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -.2px; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 3px; overflow-wrap: anywhere; }
+  .meta { text-align: right; font-size: 13px; color: var(--muted); }
+  .meta b { color: var(--text); font-weight: 600; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 7px; margin-top: 7px; padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--border); color: var(--muted); font-size: 12px;
+  }
+  .badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--up); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(178px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .card {
+    position: relative; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 15px 16px 13px; cursor: pointer; transition: border-color .15s, opacity .15s; overflow: hidden;
+  }
+  .card:hover { border-color: var(--border2); }
+  .card.off { opacity: .4; }
+  .card .name { font-weight: 650; font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 7px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+  .card .rate { font-size: 29px; font-weight: 750; letter-spacing: -.8px; margin: 6px 0 8px; line-height: 1.1; }
+  .card .rate small { font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 3px; }
+  .card .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .spark { width: 72px; height: 26px; flex: none; opacity: .9; }
+  .card .since { color: var(--dim); font-size: 12px; margin-top: 8px; min-height: 16px; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .chip.up { background: var(--up-bg); color: var(--up); }
+  .chip.down { background: var(--down-bg); color: var(--down); }
+  .chip.flat { background: rgba(255, 255, 255, .05); color: var(--muted); }
+
+  .panel {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 18px 16px; margin-bottom: 16px;
+  }
+  .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .panel h2 { margin: 0; font-size: 16.5px; font-weight: 700; letter-spacing: -.15px; }
+  .hint { color: var(--dim); font-size: 12px; margin-top: 2px; }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .panel { min-width: 0; }
+  .grid2 .panel { margin-bottom: 0; }
+  .stack { display: grid; gap: 16px; margin-bottom: 16px; }
+
+  .seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--input); border: 1px solid var(--border); }
+  .seg button {
+    border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 600;
+    padding: 6px 12px; border-radius: 7px; cursor: pointer; transition: background .15s, color .15s; white-space: nowrap;
+  }
+  .seg button:hover { color: var(--text); }
+  .seg button.on { background: var(--card2); color: var(--text); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }
+  .lg {
+    border: 1px solid var(--border); background: transparent; border-radius: 999px; padding: 5px 11px;
+    font: inherit; font-size: 12px; font-weight: 600; color: var(--text); cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; transition: border-color .15s;
+  }
+  .lg:hover { border-color: var(--border2); }
+  .lg.off { opacity: .35; }
+  .lg span { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  #chartBox, #hourBox { position: relative; height: 340px; touch-action: pan-y; }
+  #hourBox { height: 300px; }
+  #chartBox svg, #hourBox svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .tip {
+    position: absolute; pointer-events: none; z-index: 5; display: none; min-width: 150px;
+    background: #1a1e26; border: 1px solid var(--border2); border-radius: 10px;
+    padding: 9px 11px; font-size: 12.5px; box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
+  }
+  .tip .tt { color: var(--muted); font-size: 11.5px; margin-bottom: 5px; white-space: nowrap; }
+  .tip .tr { display: flex; align-items: center; gap: 6px; white-space: nowrap; line-height: 1.6; }
+  .tip .tr b { margin-left: auto; padding-left: 12px; }
+  .chart-empty { height: 100%; display: grid; place-items: center; color: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; color: var(--dim); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: .4px; padding: 0 8px 8px 0; white-space: nowrap; }
+  td { padding: 10px 8px 10px 0; border-top: 1px solid var(--border); vertical-align: middle; white-space: nowrap; }
+  th:last-child, td:last-child { padding-right: 0; }
+  .tbl-scroll { overflow-x: auto; margin: 0 -2px; padding: 0 2px; }
+  .bn { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+  .small { color: var(--dim); font-size: 11.5px; }
+  .val { font-weight: 650; }
+  .good { color: var(--up); } .bad { color: var(--down); }
+
+  .dayctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .ibtn {
+    height: 34px; min-width: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--input); color: var(--text); font: inherit; font-size: 15px; cursor: pointer;
+  }
+  .ibtn:hover { border-color: var(--border2); }
+  .ibtn:disabled { opacity: .3; cursor: default; }
+  input[type="date"], select {
+    height: 34px; border-radius: 8px; border: 1px solid var(--border); background: var(--input);
+    color: var(--text); font: inherit; font-size: 13px; padding: 0 9px; outline: none;
+  }
+  input[type="date"] { min-width: 130px; }
+  input[type="date"]:focus, select:focus { border-color: var(--border2); }
+  input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(.7); cursor: pointer; }
+  select option { background: #1a1e26; }
+
+  .chlist { list-style: none; margin: 10px 0 0; padding: 0; }
+  #dayChanges { max-height: 280px; overflow-y: auto; overscroll-behavior: contain; }
+  .tbl-scroll::-webkit-scrollbar, #dayChanges::-webkit-scrollbar { width: 6px; height: 6px; }
+  .tbl-scroll::-webkit-scrollbar-thumb, #dayChanges::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+  .chlist li { display: flex; align-items: center; gap: 9px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 13.5px; flex-wrap: wrap; }
+  .chlist .t { color: var(--muted); font-size: 12.5px; width: 42px; flex: none; }
+  .chlist .old { text-decoration: line-through; color: var(--muted); }
+  .chlist .arrow { color: var(--dim); }
+  .chlist .empty { color: var(--muted); border-top: 0; }
+  footer { color: var(--dim); font-size: 12px; text-align: center; margin-top: 12px; padding: 0 10px; }
+  .tabs { display: none; }
+  .more {
+    width: 100%; margin-top: 10px; height: 42px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--input); color: var(--text); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+  }
+  .more:active { background: var(--card2); }
+
+  @media (max-width: 860px) {
+    .grid2 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (hover: none) {
+    .card:hover { border-color: var(--border); }
+    .lg:hover { border-color: var(--border); }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 16px 12px 28px; }
+    header { gap: 10px; margin-bottom: 14px; }
+    .logo { width: 38px; height: 38px; border-radius: 10px; font-size: 14px; }
+    h1 { font-size: 19px; }
+    .meta { width: 100%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; text-align: left; }
+    .badge { margin-top: 0; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .card { padding: 12px 12px 10px; border-radius: 14px; }
+    .card .name { font-size: 13px; }
+    .card .rate { font-size: 23px; margin: 5px 0 6px; }
+    .card .rate small { font-size: 13px; }
+    .card .row { gap: 6px; }
+    .spark { width: 54px; height: 22px; }
+    .card .since { font-size: 11px; margin-top: 6px; }
+    .chip { font-size: 11px; padding: 2px 6px; }
+    .panel { padding: 14px 12px 12px; margin-bottom: 12px; border-radius: 14px; }
+    .stack { gap: 12px; margin-bottom: 12px; }
+    .panel h2 { font-size: 15.5px; }
+    .panel-head { gap: 8px; margin-bottom: 8px; }
+    .seg { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); }
+    .seg button { padding: 9px 4px; font-size: 12px; }
+    .legend { gap: 6px; }
+    .lg { padding: 7px 10px; }
+    #chartBox { height: 260px; }
+    #hourBox { height: 230px; }
+    table { font-size: 13px; }
+    th { font-size: 10.5px; padding: 0 8px 7px 0; }
+    td { padding: 9px 8px 9px 0; }
+    .small { font-size: 10.5px; }
+    .dayctl { width: 100%; }
+    .dayctl input[type="date"] { flex: 1 1 120px; min-width: 0; }
+    .ibtn { height: 40px; min-width: 40px; }
+    input[type="date"], select { height: 40px; font-size: 14px; }
+    .chlist li { gap: 7px; padding: 9px 0; font-size: 13px; }
+    .chlist .t { width: 38px; }
+    footer { margin-top: 8px; padding: 0 6px; line-height: 1.5; }
+    .tip { min-width: 138px; font-size: 12px; padding: 8px 10px; }
+  }
+  @media (max-width: 380px) {
+    .cards { gap: 8px; }
+    .card { padding: 10px 10px 9px; }
+    .card .rate { font-size: 21px; }
+    .spark { width: 42px; height: 20px; }
+    .chip { padding: 2px 5px; }
+    .seg button { font-size: 11px; padding: 10px 2px; }
+    table { font-size: 12px; }
+    th { font-size: 10px; padding: 0 5px 7px 0; }
+    td { padding: 8px 5px 8px 0; }
+    .small { font-size: 9.5px; }
+    .bn { gap: 5px; }
+    .chlist { font-size: 12.5px; }
+  }
+  @media (max-width: 700px) {
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; position: sticky; top: 0; z-index: 30;
+      margin: 0 -12px 12px; padding: 7px 12px; background: rgba(13, 15, 20, .92);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+    }
+    .tabs button {
+      border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 650;
+      padding: 9px 4px; border-radius: 9px; cursor: pointer; min-height: 40px;
+    }
+    .tabs button.on { background: var(--card2); color: var(--text); }
+    body[data-tab="now"] [data-panel]:not([data-panel="now"]),
+    body[data-tab="days"] [data-panel]:not([data-panel="days"]),
+    body[data-tab="hist"] [data-panel]:not([data-panel="hist"]) { display: none !important; }
+    .tbl-scroll { overflow: visible; }
+    table, thead, tbody, tr, td { display: block; }
+    thead { display: none; }
+    table { font-size: 13px; }
+    td { border: 0; padding: 0; white-space: normal; }
+    #summary tr, #dayTable tr, #chTable tr { border-top: 1px solid var(--border); padding: 11px 0; }
+    #summary tr:first-child, #dayTable tr:first-child, #chTable tr:first-child { border-top: 0; padding-top: 2px; }
+    #summary tr { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 8px; align-items: end; }
+    #summary td:first-child { grid-column: 1 / 4; font-size: 14px; }
+    #summary td:nth-child(6) { grid-column: 4; grid-row: 1; text-align: right; align-self: center; }
+    #summary td:nth-child(6)::before { display: inline; margin-right: 5px; }
+    #summary td:nth-child(6) .val { font-size: 16px; }
+    #summary td::before, #dayTable td::before {
+      content: attr(data-l); display: block; color: var(--dim); font-size: 10px; text-transform: uppercase; letter-spacing: .3px; margin-bottom: 1px;
+    }
+    #summary td:first-child::before, #dayTable td:first-child::before { display: none; }
+    #summary td .small { font-size: 10px; }
+    #dayTable tr { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 8px; }
+    #dayTable td:first-child { grid-column: 1 / -1; margin-bottom: 3px; font-size: 14px; }
+    #chTable tr { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "cb cd" "ct ct" "cf cto"; gap: 3px 8px; align-items: center; }
+    #chTable td.c-block { grid-area: cb; }
+    #chTable td.c-d { grid-area: cd; justify-self: end; }
+    #chTable td.c-time { grid-area: ct; color: var(--dim); font-size: 12px; }
+    #chTable td.c-from { grid-area: cf; color: var(--muted); font-size: 13px; }
+    #chTable td.c-to { grid-area: cto; justify-self: end; font-size: 13px; }
+    #chTable td.c-from::before { content: "было "; color: var(--dim); font-size: 12px; }
+    #chTable td.c-from::after { content: " →"; color: var(--dim); }
+    #chTable td.c-to::before { content: "стало "; color: var(--dim); font-size: 12px; font-weight: 400; }
+    #chTable td[colspan] { grid-column: 1 / -1; color: var(--muted); }
+    input[type="date"], select { font-size: 16px; }
+    #chartBox { height: 300px; }
+    .tbl-scroll[style] { max-height: none !important; overflow: visible !important; }
+  }
+</style>
+</head>
+<body data-tab="now">
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">WB</div>
+      <div>
+        <h1>Тарифы WB Job</h1>
+        <div class="sub" id="sub">Собран на потоковой сборке.</div>
+      </div>
+    </div>
+    <div class="meta">
+      <div>Обновлено: <b id="updated">—</b></div>
+      <div class="badge"><i></i>обновление каждые 10 минут</div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Разделы">
+    <button data-t="now" class="on">Сейчас</button>
+    <button data-t="days">Дни</button>
+    <button data-t="hist">История</button>
+  </nav>
+
+  <div class="cards" id="cards" data-panel="now"></div>
+
+  <section class="panel" data-panel="now">
+    <div class="panel-head">
+      <div>
+        <h2>Динамика цены, ₽</h2>
+        <div class="hint">Наведи или проведи по графику — точное время и цены · клик по легенде скрывает блок</div>
+      </div>
+      <div class="seg" id="rangeSeg">
+        <button data-r="1d">24 часа</button>
+        <button data-r="7d">7 дней</button>
+        <button data-r="30d">30 дней</button>
+        <button data-r="all">Всё время</button>
+      </div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div id="chartBox"><div class="chart-empty">Загрузка…</div></div>
+  </section>
+
+  <div class="stack">
+    <div class="grid2">
+      <section class="panel" data-panel="now">
+        <div class="panel-head"><h2>Сводка за период</h2><span class="hint" id="periodHint"></span></div>
+        <div class="tbl-scroll"><table id="summary"><thead>
+          <tr><th>Блок</th><th>Мин</th><th>Макс</th><th>Средн.</th><th>Изм.</th><th>Сейчас</th></tr>
+        </thead><tbody></tbody></table></div>
+      </section>
+
+      <section class="panel" data-panel="days">
+        <div class="panel-head">
+          <h2>По дню</h2>
+          <div class="dayctl">
+            <button class="ibtn" id="dayPrev" title="Предыдущий день">‹</button>
+            <input type="date" id="dayInput">
+            <button class="ibtn" id="dayNext" title="Следующий день">›</button>
+            <button class="ibtn" id="dayToday" style="font-size:12.5px;font-weight:600">Сегодня</button>
+          </div>
+        </div>
+        <div class="tbl-scroll"><table id="dayTable"><thead>
+          <tr><th>Блок</th><th>Утро</th><th>Вечер</th><th>Мин–Макс</th><th>Δ</th></tr>
+        </thead><tbody></tbody></table></div>
+        <ul class="chlist" id="dayChanges"></ul>
+      </section>
+    </div>
+
+    <section class="panel" data-panel="days">
+      <div class="panel-head">
+        <div>
+          <h2>Средняя цена по часам суток, ₽</h2>
+          <div class="hint">Усреднение по всем собранным дням · пунктир — среднее по видимым блокам · часы без данных пропущены</div>
+        </div>
+      </div>
+      <div id="hourBox"><div class="chart-empty">Загрузка…</div></div>
+    </section>
+
+    <section class="panel" data-panel="hist">
+      <div class="panel-head">
+        <h2>История изменений</h2>
+        <select id="chFilter"><option value="">Все блоки</option></select>
+      </div>
+      <div class="tbl-scroll" style="max-height:360px;overflow-y:auto"><table id="chTable"><thead>
+        <tr><th>Когда</th><th>Блок</th><th>Было</th><th>Стало</th><th>Δ</th></tr>
+      </thead><tbody></tbody></table></div>
+      <button class="more" id="chMore" style="display:none">Показать ещё</button>
+    </section>
+  </div>
+
+  <footer id="foot">Источник: API WB Job · офис 571: Екатеринбург, Чкаловский</footer>
+</div>
+
+<script>
+const RANGE_MS = { "1d": 864e5, "7d": 7 * 864e5, "30d": 30 * 864e5, "all": Infinity };
+const COLORS = ["#6ea8fe", "#b197fc", "#5ed3c4", "#e8c170", "#f08c8c", "#f59e9e"];
+const pad2 = (n) => String(n).padStart(2, "0");
+const fmtRate = (v) => Number(v).toFixed(2);
+const fmtDT = (t) => { const d = new Date(t); return `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
+const fmtT = (t) => { const d = new Date(t); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
+const fmtD = (t) => { const d = new Date(t); return `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}`; };
+const dayKey = (t) => { const d = new Date(t); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; };
+const dayStart = (key) => { const [y, m, d] = key.split("-").map(Number); return new Date(y, m - 1, d, 0, 0, 0, 0).getTime(); };
+
+let DATA = null;
+let HIST = {};
+let NOW = 0, FIRST = 0;
+let colorOf = {};
+const MOBILE = matchMedia("(max-width: 700px)").matches;
+let state = { range: MOBILE ? "1d" : "7d", hidden: new Set(), date: null, chBlock: "", chLimit: 40 };
+let scales = null, hourScales = null;
+let HOURLY = {};
+
+function prep() {
+  colorOf = {};
+  DATA.blocks.forEach((b, i) => { colorOf[b.block] = COLORS[i % COLORS.length]; });
+  HIST = {};
+  for (const b of DATA.blocks) HIST[b.block] = [];
+  for (const s of DATA.history || []) {
+    if (!HIST[s.block]) HIST[s.block] = [];
+    HIST[s.block] = s.points.map(([t, v]) => [new Date(t).getTime(), v]).sort((a, b) => a[0] - b[0]);
+  }
+  NOW = new Date(DATA.updated).getTime();
+  for (const b of DATA.blocks) {
+    const pts = HIST[b.block];
+    if (!pts || !pts.length) HIST[b.block] = [[NOW, b.rate]];
+  }
+  let first = NOW;
+  for (const k in HIST) if (HIST[k].length) first = Math.min(first, HIST[k][0][0]);
+  FIRST = first;
+  if (!state.date) state.date = dayKey(NOW);
+  // средняя цена по часу суток (0..23) за все собранные дни, взвешенная по времени
+  HOURLY = {};
+  for (const b of DATA.blocks) {
+    const pts = HIST[b.block];
+    const sum = Array(24).fill(0), dur = Array(24).fill(0);
+    for (let day = dayStart(dayKey(FIRST)); day <= NOW; day += 864e5) {
+      const a = Math.max(day, FIRST), z = Math.min(day + 864e5, NOW + 1);
+      if (z <= a) continue;
+      for (let h = 0; h < 24; h++) {
+        const s = Math.max(a, day + h * 36e5), e = Math.min(z, day + (h + 1) * 36e5);
+        if (e > s) { sum[h] += avgBetween(pts, s, e) * (e - s); dur[h] += e - s; }
+      }
+    }
+    HOURLY[b.block] = sum.map((s, h) => (dur[h] ? s / dur[h] : null));
+  }
+}
+
+function valueAt(pts, t) {
+  let lo = 0, hi = pts.length - 1, ans = 0;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (pts[mid][0] <= t) { ans = mid; lo = mid + 1; } else hi = mid - 1;
+  }
+  return pts[ans][1];
+}
+function avgBetween(pts, a, b) {
+  if (b <= a) return valueAt(pts, a);
+  let total = 0, cur = a, v = valueAt(pts, a);
+  for (const [t, nv] of pts) {
+    if (t <= a || t > b) continue;
+    total += v * (t - cur); cur = t; v = nv;
+  }
+  total += v * (b - cur);
+  return total / (b - a);
+}
+
+function rangeBounds() {
+  const span = RANGE_MS[state.range];
+  let start = span === Infinity ? FIRST : Math.max(FIRST, NOW - span);
+  let end = Math.max(NOW, start + 3600e3);
+  return { start, end };
+}
+
+function renderHeader() {
+  document.getElementById("updated").textContent = fmtDT(NOW);
+  document.getElementById("sub").textContent = `${DATA.operation} · ${DATA.office}`;
+  document.getElementById("foot").textContent = `Источник: API WB Job · ${DATA.office} · автообновление каждые 10 минут`;
+}
+
+function sparkline(pts, color) {
+  const W = 72, H = 26, p = 2;
+  if (pts.length < 2) return `<svg class="spark" viewBox="0 0 ${W} ${H}"></svg>`;
+  const a = FIRST, b = NOW;
+  let mn = Infinity, mx = -Infinity;
+  for (const [, v] of pts) { if (v < mn) mn = v; if (v > mx) mx = v; }
+  if (mx === mn) { mn -= 0.1; mx += 0.1; }
+  const x = (t) => p + ((t - a) / Math.max(1, b - a)) * (W - 2 * p);
+  const y = (v) => H - p - ((v - mn) / (mx - mn)) * (H - 2 * p);
+  let d = `M${x(a).toFixed(1)},${y(valueAt(pts, a)).toFixed(1)}`;
+  for (const [t, v] of pts) d += ` H${x(t).toFixed(1)} V${y(v).toFixed(1)}`;
+  d += ` H${x(b).toFixed(1)}`;
+  const last = pts[pts.length - 1];
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}"><path d="${d}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linejoin="round" opacity=".85"/><circle cx="${x(last[0]).toFixed(1)}" cy="${y(last[1]).toFixed(1)}" r="2.2" fill="${color}"/></svg>`;
+}
+
+function renderCards() {
+  const el = document.getElementById("cards");
+  el.innerHTML = "";
+  for (const b of DATA.blocks) {
+    const c = colorOf[b.block];
+    let chip = `<span class="chip flat">без изменений</span>`, since = "за всё время без изменений";
+    if (b.prev !== null && b.prev !== undefined) {
+      const d = b.rate - b.prev;
+      if (Math.abs(d) < 1e-9) chip = `<span class="chip flat">= ${fmtRate(b.rate)}</span>`;
+      else if (d > 0) chip = `<span class="chip up">▲ +${fmtRate(d)}</span>`;
+      else chip = `<span class="chip down">▼ −${fmtRate(-d)}</span>`;
+      since = "изменено " + fmtDT(new Date(b.since).getTime());
+    }
+    const div = document.createElement("div");
+    div.className = "card" + (state.hidden.has(b.block) ? " off" : "");
+    div.innerHTML = `<div class="name"><span class="dot" style="background:${c}"></span>${b.block}</div>
+      <div class="rate">${fmtRate(b.rate)}<small>₽</small></div>
+      <div class="row">${chip}${sparkline(HIST[b.block], c)}</div>
+      <div class="since">${since}</div>`;
+    div.onclick = () => { state.hidden.has(b.block) ? state.hidden.delete(b.block) : state.hidden.add(b.block); render(); };
+    el.appendChild(div);
+  }
+}
+
+function renderLegend() {
+  const el = document.getElementById("legend");
+  el.innerHTML = "";
+  for (const b of DATA.blocks) {
+    const btn = document.createElement("button");
+    btn.className = "lg" + (state.hidden.has(b.block) ? " off" : "");
+    btn.innerHTML = `<span style="background:${colorOf[b.block]}"></span>${b.block} <b style="font-weight:700">${fmtRate(b.rate)}</b>`;
+    btn.onclick = () => { state.hidden.has(b.block) ? state.hidden.delete(b.block) : state.hidden.add(b.block); render(); };
+    el.appendChild(btn);
+  }
+}
+
+function visibleSeries() {
+  return DATA.blocks.filter((b) => !state.hidden.has(b.block)).map((b) => ({ block: b.block, color: colorOf[b.block], pts: HIST[b.block] }));
+}
+
+function drawChart() {
+  const box = document.getElementById("chartBox");
+  const series = visibleSeries();
+  if (!series.length) { box.innerHTML = `<div class="chart-empty">Все блоки скрыты — включи блок в легенде или карточке</div>`; scales = null; return; }
+  const W = Math.max(240, box.clientWidth), H = box.clientHeight;
+  const m = { l: 46, r: 18, t: 14, b: 30 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const { start, end } = rangeBounds();
+  let mn = Infinity, mx = -Infinity;
+  for (const s of series) {
+    for (const [t, v] of s.pts) { if (t < start || t > end) continue; if (v < mn) mn = v; if (v > mx) mx = v; }
+    const vs = valueAt(s.pts, start), ve = valueAt(s.pts, end);
+    mn = Math.min(mn, vs, ve); mx = Math.max(mx, vs, ve);
+  }
+  if (!isFinite(mn)) { mn = 0; mx = 1; }
+  if (mx === mn) { mn -= 0.5; mx += 0.5; }
+  const pad = (mx - mn) * 0.12 || 0.3;
+  const rawStep = (mx - mn + 2 * pad) / 4;
+  const pw = Math.pow(10, Math.floor(Math.log10(rawStep)));
+  const fr = rawStep / pw;
+  const step = (fr <= 1 ? 1 : fr <= 2 ? 2 : fr <= 2.5 ? 2.5 : fr <= 5 ? 5 : 10) * pw;
+  mn = Math.floor((mn - pad) / step) * step;
+  mx = Math.ceil((mx + pad) / step) * step;
+  const x = (t) => m.l + ((t - start) / (end - start)) * iw;
+  const y = (v) => m.t + (1 - (v - mn) / (mx - mn)) * ih;
+
+  const dec = step < 0.05 ? 3 : 2;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, system-ui, sans-serif">`;
+  for (let v = mn; v <= mx + step * 0.001; v += step) {
+    const yy = y(v);
+    svg += `<line x1="${m.l}" y1="${yy}" x2="${W - m.r}" y2="${yy}" stroke="#232732" stroke-width="1"/>`;
+    svg += `<text x="${m.l - 8}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#7b8396">${v.toFixed(dec)}</text>`;
+  }
+  const ticks = W < 360 ? 2 : W < 480 ? 3 : 5;
+  const span = end - start;
+  for (let i = 0; i <= ticks; i++) {
+    const ts = start + span * (i / ticks), xx = x(ts), d = new Date(ts);
+    const label = span > 36e5 * 30 ? fmtD(ts) : (W < 480 && span <= 36e5 * 25 ? fmtT(ts) : `${fmtD(ts)} ${pad2(d.getHours())}:00`);
+    const anchor = i === 0 ? "start" : i === ticks ? "end" : "middle";
+    svg += `<line x1="${xx}" y1="${m.t}" x2="${xx}" y2="${m.t + ih}" stroke="#1c202a" stroke-width="1"/>`;
+    svg += `<text x="${xx}" y="${H - 8}" text-anchor="${anchor}" font-size="11" fill="#7b8396">${label}</text>`;
+  }
+  const withArea = series.length === 1;
+  const sorted = [...series].sort((a, b) => valueAt(a.pts, end) - valueAt(b.pts, end));
+  const geo = [];
+  for (const s of sorted) {
+    const pts = s.pts;
+    const y0 = y(valueAt(pts, start)), x0 = x(start);
+    let d = `M${x0.toFixed(1)},${y0.toFixed(1)}`;
+    let fill = `M${x0.toFixed(1)},${y0.toFixed(1)}`;
+    for (const [t, v] of pts) {
+      if (t <= start) continue;
+      if (t > end) break;
+      const xx = x(t).toFixed(1), yy = y(v).toFixed(1);
+      d += ` H${xx} V${yy}`;
+      fill += ` H${xx} V${yy}`;
+    }
+    const xe = x(end).toFixed(1);
+    d += ` H${xe}`;
+    fill += ` H${xe} V${(m.t + ih).toFixed(1)} H${x0.toFixed(1)} Z`;
+    if (withArea) svg += `<path d="${fill}" fill="${s.color}" fill-opacity=".10" stroke="none"/>`;
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const vEnd = valueAt(pts, end);
+    const vis = pts.filter(([t]) => t >= start && t <= end);
+    if (vis.length <= 60) {
+      for (const [t, v] of vis) {
+        svg += `<circle cx="${x(t).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3.3" fill="#14171d" stroke="${s.color}" stroke-width="2"/>`;
+      }
+    }
+    svg += `<circle cx="${xe}" cy="${y(vEnd).toFixed(1)}" r="4.3" fill="${s.color}" stroke="#14171d" stroke-width="2"/>`;
+    geo.push({ block: s.block, color: s.color, x, y, pts, xEnd: +xe, yEnd: y(vEnd) });
+  }
+  svg += `<g id="hoverG" style="display:none"><line id="hoverLine" y1="${m.t}" y2="${m.t + ih}" stroke="rgba(233,236,242,.28)" stroke-dasharray="3 3" stroke-width="1"/></g>`;
+  for (const g of geo) svg += `<circle class="hoverDot" data-b="${g.block}" r="4.8" fill="${g.color}" stroke="#fff" stroke-width="1.5" style="display:none"/>`;
+  svg += `<rect id="hoverRect" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent" style="cursor:crosshair"/>`;
+  svg += `</svg>`;
+  box.innerHTML = svg + `<div class="tip" id="tip"></div>`;
+  scales = { W, H, m, start, end, x, y, geo, iw, ih };
+  bindHover();
+  document.getElementById("periodHint").textContent = `${fmtDT(start)} — ${fmtDT(end)}`;
+}
+
+function bindHover() {
+  const box = document.getElementById("chartBox");
+  const rect = box.querySelector("#hoverRect");
+  const tip = box.querySelector("#tip");
+  const line = box.querySelector("#hoverLine");
+  const dots = [...box.querySelectorAll(".hoverDot")];
+  if (!rect) return;
+  const move = (ev) => {
+    if (!scales) return;
+    const r = box.getBoundingClientRect();
+    const px = ev.clientX - r.left, py = ev.clientY - r.top;
+    if (px < scales.m.l || px > scales.m.l + scales.iw) { leave(); return; }
+    const t = scales.start + ((px - scales.m.l) / scales.iw) * (scales.end - scales.start);
+    const g = box.querySelector("#hoverG");
+    g.style.display = "";
+    line.setAttribute("x1", px); line.setAttribute("x2", px);
+    const rows = scales.geo.map((sr) => ({ ...sr, v: valueAt(sr.pts, t) })).sort((a, b) => b.v - a.v);
+    for (const d of dots) {
+      const sr = rows.find((q) => q.block === d.dataset.b);
+      if (!sr) { d.style.display = "none"; continue; }
+      d.style.display = "";
+      d.setAttribute("cx", px);
+      d.setAttribute("cy", scales.y(sr.v));
+    }
+    tip.innerHTML = `<div class="tt">${fmtDT(t)}</div>` + rows.map((sr) =>
+      `<div class="tr"><span class="dot" style="background:${sr.color}"></span>${sr.block}<b>${fmtRate(sr.v)} ₽</b></div>`).join("");
+    tip.style.display = "block";
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let lx = px + 14; if (lx + tw > scales.W - 4) lx = px - tw - 14;
+    let ly = ev.pointerType === "mouse" ? py - th / 2 : py - th - 18;
+    ly = Math.min(Math.max(ly, 4), scales.H - th - 4);
+    tip.style.left = Math.max(4, lx) + "px"; tip.style.top = Math.max(4, ly) + "px";
+  };
+  const leave = () => {
+    const g = box.querySelector("#hoverG"); if (g) g.style.display = "none";
+    dots.forEach((d) => (d.style.display = "none"));
+    tip.style.display = "none";
+  };
+  box.__leave = leave;
+  let hideTimer = null;
+  const arm = () => { clearTimeout(hideTimer); hideTimer = setTimeout(leave, 4000); };
+  rect.addEventListener("pointermove", (ev) => { if (ev.pointerType === "mouse") move(ev); });
+  rect.addEventListener("pointerdown", (ev) => { clearTimeout(hideTimer); move(ev); });
+  rect.addEventListener("pointerup", (ev) => { if (ev.pointerType !== "mouse") arm(); });
+  rect.addEventListener("pointercancel", arm);
+  rect.addEventListener("pointerleave", leave);
+}
+
+function drawHourChart() {
+  const box = document.getElementById("hourBox");
+  const blocks = DATA.blocks.filter((b) => !state.hidden.has(b.block));
+  if (!blocks.length) { box.innerHTML = `<div class="chart-empty">Все блоки скрыты — включи блок в легенде или карточке</div>`; hourScales = null; return; }
+  const all = [];
+  for (const b of blocks) for (const v of HOURLY[b.block]) if (v !== null) all.push(v);
+  if (!all.length) { box.innerHTML = `<div class="chart-empty">Пока нет данных для средних по часам</div>`; hourScales = null; return; }
+  const W = Math.max(240, box.clientWidth), H = box.clientHeight;
+  const m = { l: 46, r: 18, t: 14, b: 30 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  let mn = Math.min(...all), mx = Math.max(...all);
+  if (mx === mn) { mn -= 0.5; mx += 0.5; }
+  const pad = (mx - mn) * 0.12 || 0.3;
+  const rawStep = (mx - mn + 2 * pad) / 4;
+  const pw = Math.pow(10, Math.floor(Math.log10(rawStep)));
+  const fr = rawStep / pw;
+  const step = (fr <= 1 ? 1 : fr <= 2 ? 2 : fr <= 2.5 ? 2.5 : fr <= 5 ? 5 : 10) * pw;
+  mn = Math.floor((mn - pad) / step) * step;
+  mx = Math.ceil((mx + pad) / step) * step;
+  const x = (h) => m.l + (h / 23) * iw;
+  const y = (v) => m.t + (1 - (v - mn) / (mx - mn)) * ih;
+  const dec = step < 0.05 ? 3 : 2;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, system-ui, sans-serif">`;
+  for (let v = mn; v <= mx + step * 0.001; v += step) {
+    const yy = y(v);
+    svg += `<line x1="${m.l}" y1="${yy}" x2="${W - m.r}" y2="${yy}" stroke="#232732" stroke-width="1"/>`;
+    svg += `<text x="${m.l - 8}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#7b8396">${v.toFixed(dec)}</text>`;
+  }
+  const xticks = W < 520 ? [0, 6, 12, 18, 23] : [0, 4, 8, 12, 16, 20, 23];
+  for (const h of xticks) {
+    const xx = x(h), anchor = h === 0 ? "start" : h === 23 ? "end" : "middle";
+    svg += `<line x1="${xx}" y1="${m.t}" x2="${xx}" y2="${m.t + ih}" stroke="#1c202a" stroke-width="1"/>`;
+    svg += `<text x="${xx}" y="${H - 8}" text-anchor="${anchor}" font-size="11" fill="#7b8396">${pad2(h)}:00</text>`;
+  }
+  // среднее по видимым блокам (пунктир)
+  const overall = Array.from({ length: 24 }, (_, h) => {
+    const vs = blocks.map((b) => HOURLY[b.block][h]).filter((v) => v !== null);
+    return vs.length ? vs.reduce((s, v) => s + v, 0) / vs.length : null;
+  });
+  if (blocks.length > 1) {
+    let d = "", started = false;
+    for (let h = 0; h < 24; h++) {
+      const v = overall[h];
+      if (v === null) { started = false; continue; }
+      d += `${started ? " L" : "M"}${x(h).toFixed(1)},${y(v).toFixed(1)}`;
+      started = true;
+    }
+    if (d) svg += `<path d="${d}" fill="none" stroke="#8e96a8" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>`;
+  }
+  for (const b of blocks) {
+    const c = colorOf[b.block], vals = HOURLY[b.block];
+    let d = "", started = false;
+    for (let h = 0; h < 24; h++) {
+      const v = vals[h];
+      if (v === null) { started = false; continue; }
+      d += `${started ? " L" : "M"}${x(h).toFixed(1)},${y(v).toFixed(1)}`;
+      started = true;
+    }
+    if (d) svg += `<path d="${d}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+    for (let h = 0; h < 24; h++) {
+      const v = vals[h];
+      if (v === null) continue;
+      svg += `<circle cx="${x(h).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3" fill="#14171d" stroke="${c}" stroke-width="1.8"/>`;
+    }
+  }
+  svg += `<g id="hourHoverG" style="display:none"><line id="hourHoverLine" y1="${m.t}" y2="${m.t + ih}" stroke="rgba(233,236,242,.28)" stroke-dasharray="3 3" stroke-width="1"/></g>`;
+  for (const b of blocks) svg += `<circle class="hourDot" data-b="${b.block}" r="5.2" fill="${colorOf[b.block]}" stroke="#fff" stroke-width="1.5" style="display:none"/>`;
+  svg += `<rect id="hourRect" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent" style="cursor:crosshair"/>`;
+  svg += `</svg>`;
+  box.innerHTML = svg + `<div class="tip" id="hourTip"></div>`;
+  hourScales = { W, H, m, iw, ih, x, y, blocks, overall };
+  bindHourHover();
+}
+
+function bindHourHover() {
+  const box = document.getElementById("hourBox");
+  const rect = box.querySelector("#hourRect");
+  const tip = box.querySelector("#hourTip");
+  const line = box.querySelector("#hourHoverLine");
+  const dots = [...box.querySelectorAll(".hourDot")];
+  if (!rect) return;
+  const leave = () => {
+    const g = box.querySelector("#hourHoverG"); if (g) g.style.display = "none";
+    dots.forEach((d) => (d.style.display = "none"));
+    tip.style.display = "none";
+  };
+  const move = (ev) => {
+    if (!hourScales) return;
+    const r = box.getBoundingClientRect();
+    const px = ev.clientX - r.left, py = ev.clientY - r.top;
+    const h = Math.max(0, Math.min(23, Math.round(((px - hourScales.m.l) / hourScales.iw) * 23)));
+    const hx = hourScales.x(h);
+    const g = box.querySelector("#hourHoverG");
+    g.style.display = "";
+    line.setAttribute("x1", hx); line.setAttribute("x2", hx);
+    const rows = hourScales.blocks.map((b) => ({ block: b.block, color: colorOf[b.block], v: HOURLY[b.block][h] })).sort((a, b) => (b.v ?? -1) - (a.v ?? -1));
+    for (const d of dots) {
+      const sr = rows.find((q) => q.block === d.dataset.b);
+      if (!sr || sr.v === null || sr.v === undefined) { d.style.display = "none"; continue; }
+      d.style.display = "";
+      d.setAttribute("cx", hx);
+      d.setAttribute("cy", hourScales.y(sr.v));
+    }
+    const ov = hourScales.overall[h];
+    tip.innerHTML = `<div class="tt">Среднее за ${pad2(h)}:00–${pad2((h + 1) % 24)}:00</div>` +
+      rows.map((sr) => `<div class="tr"><span class="dot" style="background:${sr.color}"></span>${sr.block}<b>${sr.v === null || sr.v === undefined ? "—" : fmtRate(sr.v) + " ₽"}</b></div>`).join("") +
+      (rows.length > 1 && ov !== null ? `<div class="tr" style="border-top:1px solid var(--border);margin-top:4px;padding-top:4px;color:var(--muted)">Среднее по блокам<b style="color:var(--text)">${fmtRate(ov)} ₽</b></div>` : "");
+    tip.style.display = "block";
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let lx = hx + 14; if (lx + tw > hourScales.W - 4) lx = hx - tw - 14;
+    let ly = ev.pointerType === "mouse" ? py - th / 2 : py - th - 18;
+    ly = Math.min(Math.max(ly, 4), hourScales.H - th - 4);
+    tip.style.left = Math.max(4, lx) + "px"; tip.style.top = Math.max(4, ly) + "px";
+  };
+  box.__leave = leave;
+  let hideTimer = null;
+  const arm = () => { clearTimeout(hideTimer); hideTimer = setTimeout(leave, 4000); };
+  rect.addEventListener("pointermove", (ev) => { if (ev.pointerType === "mouse") move(ev); });
+  rect.addEventListener("pointerdown", (ev) => { clearTimeout(hideTimer); move(ev); });
+  rect.addEventListener("pointerup", (ev) => { if (ev.pointerType !== "mouse") arm(); });
+  rect.addEventListener("pointercancel", arm);
+  rect.addEventListener("pointerleave", leave);
+}
+
+function renderSummary() {
+  const { start, end } = rangeBounds();
+  const tb = document.querySelector("#summary tbody");
+  tb.innerHTML = "";
+  for (const b of DATA.blocks) {
+    const pts = HIST[b.block];
+    let mn = Infinity, mx = -Infinity, mnT = 0, mxT = 0, changes = 0;
+    let v0 = valueAt(pts, start);
+    if (v0 < mn) { mn = v0; mnT = start; }
+    if (v0 > mx) { mx = v0; mxT = start; }
+    for (const [t, v] of pts) {
+      if (t <= start || t > end) continue;
+      if (v !== valueAt(pts, t - 1)) changes++;
+      if (v < mn) { mn = v; mnT = t; }
+      if (v > mx) { mx = v; mxT = t; }
+    }
+    const avg = avgBetween(pts, start, end);
+    tb.innerHTML += `<tr>
+      <td data-l="Блок"><span class="bn"><span class="dot" style="background:${colorOf[b.block]}"></span>${b.block}</span></td>
+      <td data-l="Мин"><span class="val">${fmtRate(mn)}</span><div class="small">${fmtDT(mnT)}</div></td>
+      <td data-l="Макс"><span class="val">${fmtRate(mx)}</span><div class="small">${fmtDT(mxT)}</div></td>
+      <td data-l="Средн."><span class="val">${fmtRate(avg)}</span></td>
+      <td data-l="Изм.">${changes || "—"}</td>
+      <td data-l="Сейчас"><span class="val">${fmtRate(b.rate)}</span></td>
+    </tr>`;
+  }
+}
+
+function renderDay() {
+  const inp = document.getElementById("dayInput");
+  const minKey = dayKey(FIRST), maxKey = dayKey(NOW);
+  inp.min = minKey; inp.max = maxKey; inp.value = state.date;
+  document.getElementById("dayPrev").disabled = state.date <= minKey;
+  document.getElementById("dayNext").disabled = state.date >= maxKey;
+  const a = dayStart(state.date), b = a + 864e5;
+  const endT = Math.min(b, NOW + 1);
+  const tb = document.querySelector("#dayTable tbody");
+  tb.innerHTML = "";
+  const dayChanges = [];
+  for (const bl of DATA.blocks) {
+    const pts = HIST[bl.block];
+    const v0 = valueAt(pts, a), v1 = valueAt(pts, endT - 1);
+    let mn = Math.min(v0, v1), mx = Math.max(v0, v1);
+    for (const [t, v] of pts) {
+      if (t <= a || t >= endT) continue;
+      if (v < mn) mn = v; if (v > mx) mx = v;
+      const prev = valueAt(pts, t - 1);
+      if (v !== prev) dayChanges.push({ t, block: bl.block, from: prev, to: v, color: colorOf[bl.block] });
+    }
+    const d = v1 - v0;
+    const dTxt = Math.abs(d) < 1e-9 ? `<span class="chip flat">0.00</span>` : `<span class="chip ${d > 0 ? "up" : "down"}">${d > 0 ? "▲ +" : "▼ −"}${fmtRate(Math.abs(d))}</span>`;
+    tb.innerHTML += `<tr>
+      <td data-l="Блок"><span class="bn"><span class="dot" style="background:${colorOf[bl.block]}"></span>${bl.block}</span></td>
+      <td data-l="Утро">${fmtRate(v0)}</td><td data-l="Вечер" class="val">${fmtRate(v1)}</td>
+      <td data-l="Мин–Макс">${fmtRate(mn)}–${fmtRate(mx)}</td><td data-l="Δ">${dTxt}</td>
+    </tr>`;
+  }
+  dayChanges.sort((x, y) => y.t - x.t);
+  const ul = document.getElementById("dayChanges");
+  if (!dayChanges.length) {
+    ul.innerHTML = `<li class="empty">${state.date === maxKey ? "Сегодня" : "В этот день"} изменений не было — цены без изменений.</li>`;
+  } else {
+    ul.innerHTML = dayChanges.map((c) => `<li><span class="t">${fmtT(c.t)}</span>
+      <span class="bn"><span class="dot" style="background:${c.color}"></span>${c.block}</span>
+      <span class="old">${fmtRate(c.from)}</span><span class="arrow">→</span>
+      <span class="val ${c.to > c.from ? "good" : "bad"}">${fmtRate(c.to)} ₽</span>
+      <span class="chip ${c.to > c.from ? "up" : "down"}">${c.to > c.from ? "▲ +" : "▼ −"}${fmtRate(Math.abs(c.to - c.from))}</span></li>`).join("");
+  }
+}
+
+function renderChanges() {
+  const sel = document.getElementById("chFilter");
+  if (sel.options.length === 1) {
+    for (const b of DATA.blocks) { const o = document.createElement("option"); o.value = b.block; o.textContent = b.block; sel.appendChild(o); }
+  }
+  const list = (DATA.changes || []).filter((c) => !state.chBlock || c.block === state.chBlock);
+  const tb = document.querySelector("#chTable tbody");
+  const more = document.getElementById("chMore");
+  const shown = MOBILE ? list.slice(0, state.chLimit) : list;
+  if (MOBILE && list.length > shown.length) {
+    more.style.display = "";
+    more.textContent = `Показать ещё ${Math.min(state.chLimit, list.length - shown.length)}`;
+  } else {
+    more.style.display = "none";
+  }
+  if (!list.length) {
+    tb.innerHTML = `<tr><td colspan="5" style="color:var(--muted);border-top:0">Изменений пока нет — цены стабильны.</td></tr>`;
+    return;
+  }
+  tb.innerHTML = shown.map((c) => {
+    const up = c.to > c.from;
+    return `<tr>
+      <td class="c-time">${fmtDT(new Date(c.t).getTime())}</td>
+      <td class="c-block"><span class="bn"><span class="dot" style="background:${colorOf[c.block] || "#6ea8fe"}"></span>${c.block}</span></td>
+      <td class="c-from">${fmtRate(c.from)}</td>
+      <td class="c-to val ${up ? "good" : "bad"}">${fmtRate(c.to)}</td>
+      <td class="c-d"><span class="chip ${up ? "up" : "down"}">${up ? "▲ +" : "▼ −"}${fmtRate(Math.abs(c.to - c.from))}</span></td>
+    </tr>`;
+  }).join("");
+}
+
+function render() {
+  if (!DATA) return;
+  renderHeader();
+  renderCards();
+  renderLegend();
+  drawChart();
+  drawHourChart();
+  renderSummary();
+  renderDay();
+  renderChanges();
+}
+
+function bindControls() {
+  document.querySelectorAll("#rangeSeg button").forEach((b) => {
+    b.onclick = () => {
+      state.range = b.dataset.r;
+      document.querySelectorAll("#rangeSeg button").forEach((x) => x.classList.toggle("on", x === b));
+      render();
+    };
+  });
+  const inp = document.getElementById("dayInput");
+  inp.onchange = () => { if (inp.value) { state.date = inp.value; renderDay(); } };
+  const shift = (d) => {
+    const t = dayStart(state.date) + d * 864e5;
+    const key = dayKey(t);
+    if (key >= dayKey(FIRST) && key <= dayKey(NOW)) { state.date = key; renderDay(); }
+  };
+  document.getElementById("dayPrev").onclick = () => shift(-1);
+  document.getElementById("dayNext").onclick = () => shift(1);
+  document.getElementById("dayToday").onclick = () => { state.date = dayKey(NOW); renderDay(); };
+  document.getElementById("chFilter").onchange = (e) => { state.chBlock = e.target.value; state.chLimit = 40; renderChanges(); };
+  document.getElementById("chMore").onclick = () => { state.chLimit += 40; renderChanges(); };
+  const tabs = document.querySelectorAll("#tabs button");
+  tabs.forEach((b) => {
+    b.onclick = () => {
+      if (document.body.dataset.tab === b.dataset.t) return;
+      document.body.dataset.tab = b.dataset.t;
+      tabs.forEach((x) => x.classList.toggle("on", x === b));
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() => { drawChart(); drawHourChart(); });
+    };
+  });
+}
+
+async function load() {
+  try {
+    const src = new URLSearchParams(location.search).has("demo") ? "demo.json" : "data.json";
+    const r = await fetch(src + "?t=" + Date.now(), { cache: "no-store" });
+    DATA = await r.json();
+    if (!DATA.blocks || !DATA.blocks.length) throw new Error("нет данных");
+    prep();
+    state.date = dayKey(NOW);
+    render();
+  } catch (e) {
+    document.getElementById("sub").textContent = "Нет данных: " + e.message;
+  }
+}
+
+window.addEventListener("resize", () => { drawChart(); drawHourChart(); });
+document.addEventListener("pointerdown", (e) => {
+  const t = e.target;
+  if (!(t instanceof Element) || !t.closest("#chartBox, #hourBox")) {
+    document.getElementById("chartBox").__leave?.();
+    document.getElementById("hourBox").__leave?.();
+  }
+});
+document.querySelectorAll("#rangeSeg button").forEach((x) => x.classList.toggle("on", x.dataset.r === state.range));
+bindControls();
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>
